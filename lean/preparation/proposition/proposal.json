@@ -1,0 +1,117 @@
+{
+  "clauses": [
+    {
+      "excerpt": "Let $f_0=f_1=1$ and $f_{j+2}=f_{j+1}+f_j$ for every integer $j\\ge 0$.",
+      "id": "fibonacci-weights",
+      "lean_fragment": "  let f (j : ℕ) : ℕ := Nat.fib (j + 1)",
+      "source": "README.md"
+    },
+    {
+      "excerpt": "令 $f_0=f_1=1$，并对每个整数 $j\\ge 0$ 令 $f_{j+2}=f_{j+1}+f_j$。对每个非负整数 $n$，令 $F(n)$ 为将其分拆为下标至少为一的互异斐波那契项的方式数，分拆不计顺序。等价地，\n\n$$\nF(n)=\\#\\left\\{S\\subseteq\\mathbb Z_{\\ge 1}\\ \\middle|\\ \\left|S\\right|<\\infty,\\ \\sum_{j\\in S}f_j=n\\right\\}.\n$$",
+      "id": "distinct-part-count",
+      "lean_fragment": "  let weight (s : Finset ℕ) : ℕ := ∑ j ∈ s, f j\n  let isPartition (n : ℕ) (s : Finset ℕ) : Prop :=\n    (∀ j ∈ s, 1 ≤ j) ∧ weight s = n\n  let partitionCount (n : ℕ) : ℕ := Nat.card {s : Finset ℕ // isPartition n s}",
+      "source": "README.md"
+    },
+    {
+      "excerpt": "For a natural number $i>7$, put $L_i=f_i-1$ and $R_i=f_{i+1}-1$. Define the integer abscissas and their reflections by\n\n$$\n\\begin{aligned}\nI_i&=[L_i,R_i]\\cap\\mathbb Z, &",
+      "id": "integer-interval",
+      "lean_fragment": "  let left (i : ℕ) : ℤ := (f i : ℤ) - 1\n  let right (i : ℕ) : ℤ := (f (i + 1) : ℤ) - 1\n  let interval (i : ℕ) : Set ℤ := Set.Icc (left i) (right i)",
+      "source": "README.md"
+    },
+    {
+      "excerpt": "Q_i&=\\left\\{q\\in\\mathbb Z:1\\le q\\le\\left\\lfloor\\frac i2\\right\\rfloor-2\\right\\},\\\\",
+      "id": "printed-cutoff",
+      "lean_fragment": "  let qIndices (i : ℕ) : Finset ℕ := Finset.Icc 1 (i / 2 - 2)",
+      "source": "README.md"
+    },
+    {
+      "excerpt": "\\rho_i(n)&=f_{i+2}-2-n=L_i+R_i-n,\\\\",
+      "id": "reflection",
+      "lean_fragment": "  let reflect (i : ℕ) (n : ℤ) : ℤ := (f (i + 2) : ℤ) - 2 - n",
+      "source": "README.md"
+    },
+    {
+      "excerpt": "b_1(i,q)&=L_i+f_q^2, &\nb_2(i,q)&=L_i+f_qf_{q+1}+2(-1)^{q+1},\\\\\nB_r(i)&=\\{b_r(i,q):q\\in Q_i\\}\\cup\\{\\rho_i(b_r(i,q)):q\\in Q_i\\},\n& r&\\in\\{1,2\\}.",
+      "id": "reflected-families",
+      "lean_fragment": "  let b1 (i q : ℕ) : ℤ := left i + (f q : ℤ) ^ 2\n  let b2 (i q : ℕ) : ℤ :=\n    left i + (f q : ℤ) * (f (q + 1) : ℤ) + 2 * (-1 : ℤ) ^ (q + 1)\n  let reflectedIndices (i : ℕ) (base : ℕ → ℤ) : Finset ℤ :=\n    (qIndices i).image base ∪ (qIndices i).image (fun q => reflect i (base q))\n  let B1 (i : ℕ) : Finset ℤ := reflectedIndices i (b1 i)\n  let B2 (i : ℕ) : Finset ℤ := reflectedIndices i (b2 i)",
+      "source": "README.md"
+    },
+    {
+      "excerpt": "D_i=\\begin{cases}\n\\{L_i,R_i\\}\\cup B_1(i),& i\\equiv 1\\pmod 2,\\\\\n\\{L_i,R_i\\}\\cup B_1(i)\\cup B_2(i),& i\\equiv 0\\pmod 2.\n\\end{cases}",
+      "id": "parity-selection",
+      "lean_fragment": "  let endpoints (i : ℕ) : Finset ℤ := {left i, right i}\n  let displayed (i : ℕ) : Finset ℤ :=\n    if beta i = 0 then endpoints i ∪ B1 i ∪ B2 i else endpoints i ∪ B1 i",
+      "source": "README.md"
+    },
+    {
+      "excerpt": "Does the following equality of convex hulls in $\\mathbb R^2$ hold for every natural number $i>7$?\n\n$$\n\\operatorname{conv}\\{(n,F(n)):n\\in I_i\\}\n=\\operatorname{conv}\\{(c,F(c)):c\\in D_i\\}.\n$$",
+      "id": "universal-hull-equality",
+      "lean_fragment": "  let point (n : ℤ) : ℝ × ℝ := ((n : ℝ), (partitionCount n.toNat : ℝ))\n  ∀ i : ℕ, 7 < i →\n    convexHull ℝ (point '' interval i) = convexHull ℝ (point '' (displayed i : Set ℤ))",
+      "source": "README.md"
+    }
+  ],
+  "environment": {
+    "lean_toolchain": "leanprover/lean4:v4.35.0",
+    "mathlib_revision": "56a005855ea17e0b0958f73ec801ae140b0a1679"
+  },
+  "kind": "open-question",
+  "producer_operation": "site-publication-5454840eb6064cfb89149b69a537f21069f3ceee",
+  "reading": {
+    "en": {
+      "contribution": "The formal statement defines the count of unordered distinct-part partitions and the two families of reflected abscissas. It asks for equality of the full and selected convex hulls on every interval with index above seven.",
+      "credit": "F. V. Weinstein posed the conjecture in the cited thirteenth arXiv revision of Notes on Fibonacci Partitions. The cited Trureturing formalization refutes the printed claim on the interval of index nine.",
+      "motivation": "The upper boundary of the convex hull would give a more precise upper bound for Fibonacci partition counts across each interval. The conjecture proposes a finite list of abscissas for determining that hull.",
+      "statement": "For a natural number $i>7$, put $L_i=f_i-1$ and $R_i=f_{i+1}-1$. Define the integer abscissas and their reflections by\n\n$$\n\\begin{aligned}\nI_i&=[L_i,R_i]\\cap\\mathbb Z, &\n\\rho_i(n)&=f_{i+2}-2-n=L_i+R_i-n,\\\\\nQ_i&=\\left\\{q\\in\\mathbb Z:1\\le q\\le\\left\\lfloor\\frac i2\\right\\rfloor-2\\right\\},\\\\\nb_1(i,q)&=L_i+f_q^2, &\nb_2(i,q)&=L_i+f_qf_{q+1}+2(-1)^{q+1},\\\\\nB_r(i)&=\\{b_r(i,q):q\\in Q_i\\}\\cup\\{\\rho_i(b_r(i,q)):q\\in Q_i\\},\n& r&\\in\\{1,2\\}.\n\\end{aligned}\n$$\n\nLet\n\n$$\nD_i=\\begin{cases}\n\\{L_i,R_i\\}\\cup B_1(i),&\\text{if }i\\text{ is odd},\\\\\n\\{L_i,R_i\\}\\cup B_1(i)\\cup B_2(i),&\\text{if }i\\text{ is even}.\n\\end{cases}\n$$\n\nDoes the following equality of convex hulls in $\\mathbb R^2$ hold for every natural number $i>7$?\n\n$$\n\\operatorname{conv}\\{(n,F(n)):n\\in I_i\\}\n=\\operatorname{conv}\\{(c,F(c)):c\\in D_i\\}.\n$$",
+      "title": "Weinstein’s Conjecture 9.1 on convex hulls of Fibonacci partition counts"
+    },
+    "zh": {
+      "contribution": "形式化陈述定义了互异斐波那契项的无序分拆计数，以及由基点及其反射构成的两族横坐标。对每个编号大于七的区间，陈述比较完整图像与所选点的凸包是否相等。",
+      "credit": "F. V. Weinstein 在所引《斐波那契分拆札记》预印本第十三版中提出这一猜想。所引 Trureturing 形式化结果在编号为九的区间上否证了原文印出的命题。",
+      "motivation": "凸包的上边界可为每个区间内的斐波那契分拆计数提供更精确的上界。猜想指定一组有限的横坐标，并询问这些点能否确定整个凸包。",
+      "statement": "对自然数 $i>7$，令 $L_i=f_i-1$ 及 $R_i=f_{i+1}-1$。定义整数横坐标及其反射\n\n$$\n\\begin{aligned}\nI_i&=[L_i,R_i]\\cap\\mathbb Z, &\n\\rho_i(n)&=f_{i+2}-2-n=L_i+R_i-n,\\\\\nQ_i&=\\left\\{q\\in\\mathbb Z:1\\le q\\le\\left\\lfloor\\frac i2\\right\\rfloor-2\\right\\},\\\\\nb_1(i,q)&=L_i+f_q^2, &\nb_2(i,q)&=L_i+f_qf_{q+1}+2(-1)^{q+1},\\\\\nB_r(i)&=\\{b_r(i,q):q\\in Q_i\\}\\cup\\{\\rho_i(b_r(i,q)):q\\in Q_i\\},\n& r&\\in\\{1,2\\}.\n\\end{aligned}\n$$\n\n令\n\n$$\nD_i=\\begin{cases}\n\\{L_i,R_i\\}\\cup B_1(i),& i\\equiv 1\\pmod 2,\\\\\n\\{L_i,R_i\\}\\cup B_1(i)\\cup B_2(i),& i\\equiv 0\\pmod 2.\n\\end{cases}\n$$\n\n凸包均在 $\\mathbb R^2$ 中取。下列等式是否对每个自然数 $i>7$ 都成立？\n\n$$\n\\operatorname{conv}\\{(n,F(n)):n\\in I_i\\}\n=\\operatorname{conv}\\{(c,F(c)):c\\in D_i\\}.\n$$",
+      "title": "Weinstein 关于斐波那契分拆计数图像凸包的猜想 9.1"
+    }
+  },
+  "repository": "lean4human/L4H-20261212-013536-691F-WeinsteinFibonacciPartitionConvexHull",
+  "review_scope": {
+    "boundary_cases": "The quantifier starts at interval index eight and both endpoints are included. The empty partition gives the count at zero, and every abscissa used by the hulls is positive.",
+    "correspondence": {
+      "conclusion": "The convex hull of the full integer graph in the real plane equals the convex hull of the graph restricted to the parity-selected abscissas.",
+      "correspondence": "The frozen bilingual manuscript and the Lean proposition preserve the definitions, closed endpoints, shared cutoff, parity branches, and universal equality.",
+      "definitions": "Section One defines the shifted Fibonacci weights, distinct-part partition count, and parity. The conjecture specifies the endpoints, two bases, reflected families, and selected set.",
+      "hypotheses": "The interval index is a natural number greater than seven. Within each reflected family the index is a positive integer bounded by the floor of half the interval index minus two.",
+      "reviewer": "site-review-VQUU-_pwqWqU3LsPerE32ctqWrsfTODkRIUV92UBVk0",
+      "scope": "The review concerns the printed Conjecture Nine dot One in the cited revision. The proof citation records the later refutation of that same proposition.",
+      "source_statement": "Conjecture Nine dot One in the thirteenth arXiv revision gives a convex hull equality for every Fibonacci interval of index greater than seven."
+    },
+    "dependencies": "The paper supplies the partition definitions, parity, and reflection. The Lean target uses Mathlib for shifted Fibonacci numbers, finite-set cardinality, real coordinates, and convex hulls.",
+    "domains": "Natural numbers index weights, partitions, and interval indices. Abscissas are integers, and the convex hulls lie in the real plane.",
+    "nonvacuity": "Both parities occur and each admissible interval has two distinct endpoints. The allowed family index range contains one and two.",
+    "preparer": "site-publication-5454840eb6064cfb89149b69a537f21069f3ceee",
+    "reviewer": "site-review-VQUU-_pwqWqU3LsPerE32ctqWrsfTODkRIUV92UBVk0",
+    "source_sha256": "e064d105b48aa69cd5b354597b9a15b98a7f2c243ae7fdfd5e4b8e154805199b",
+    "target_digest": "5b0fba6839e3d887c23b61b15dbaa56b03780f96d11f10661c06befc15de339a"
+  },
+  "schema": "mathesis.paper-target-proposal.v1",
+  "source": {
+    "authors": [
+      "F. V. Weinstein"
+    ],
+    "locator": "Section Nine, Conjecture Nine dot One, with partition definitions and parity in Section One and the reflection in Lemma Two dot Twenty-One.",
+    "path": "README.md",
+    "prior_credit": "F. V. Weinstein posed the conjecture in the cited revision. The cited Trureturing formalization gives a counterexample on the interval of index nine. Historical priority of the refutation is unverified.",
+    "revision": "5454840eb6064cfb89149b69a537f21069f3ceee",
+    "sha256": "e064d105b48aa69cd5b354597b9a15b98a7f2c243ae7fdfd5e4b8e154805199b"
+  },
+  "source_digest": "e064d105b48aa69cd5b354597b9a15b98a7f2c243ae7fdfd5e4b8e154805199b",
+  "sources": {
+    "README.md": {
+      "sha256": "e064d105b48aa69cd5b354597b9a15b98a7f2c243ae7fdfd5e4b8e154805199b"
+    }
+  },
+  "target": {
+    "lean": "import Mathlib\n\nopen scoped BigOperators\n\ndef wishpool_target_prop : Prop :=\n  let f (j : ℕ) : ℕ := Nat.fib (j + 1)\n  let weight (s : Finset ℕ) : ℕ := ∑ j ∈ s, f j\n  let isPartition (n : ℕ) (s : Finset ℕ) : Prop :=\n    (∀ j ∈ s, 1 ≤ j) ∧ weight s = n\n  let partitionCount (n : ℕ) : ℕ := Nat.card {s : Finset ℕ // isPartition n s}\n  let left (i : ℕ) : ℤ := (f i : ℤ) - 1\n  let right (i : ℕ) : ℤ := (f (i + 1) : ℤ) - 1\n  let interval (i : ℕ) : Set ℤ := Set.Icc (left i) (right i)\n  let beta (i : ℕ) : ℕ := i % 2\n  let qIndices (i : ℕ) : Finset ℕ := Finset.Icc 1 (i / 2 - 2)\n  let reflect (i : ℕ) (n : ℤ) : ℤ := (f (i + 2) : ℤ) - 2 - n\n  let b1 (i q : ℕ) : ℤ := left i + (f q : ℤ) ^ 2\n  let b2 (i q : ℕ) : ℤ :=\n    left i + (f q : ℤ) * (f (q + 1) : ℤ) + 2 * (-1 : ℤ) ^ (q + 1)\n  let reflectedIndices (i : ℕ) (base : ℕ → ℤ) : Finset ℤ :=\n    (qIndices i).image base ∪ (qIndices i).image (fun q => reflect i (base q))\n  let B1 (i : ℕ) : Finset ℤ := reflectedIndices i (b1 i)\n  let B2 (i : ℕ) : Finset ℤ := reflectedIndices i (b2 i)\n  let endpoints (i : ℕ) : Finset ℤ := {left i, right i}\n  let displayed (i : ℕ) : Finset ℤ :=\n    if beta i = 0 then endpoints i ∪ B1 i ∪ B2 i else endpoints i ∪ B1 i\n  let point (n : ℤ) : ℝ × ℝ := ((n : ℝ), (partitionCount n.toNat : ℝ))\n  ∀ i : ℕ, 7 < i →\n    convexHull ℝ (point '' interval i) = convexHull ℝ (point '' (displayed i : Set ℤ))\n",
+    "state": "preparing",
+    "target_digest": "5b0fba6839e3d887c23b61b15dbaa56b03780f96d11f10661c06befc15de339a"
+  },
+  "target_id": "proposition"
+}

@@ -24,6 +24,30 @@
           "value": "这一猜想询问，能否用指定点确定每个斐波那契区间上分拆计数图像的整个凸包。凸包可为该区间的计数提供几何上界。"
         }
       },
+      "review": {
+        "boundary_cases": "The quantifier starts at interval index eight and both endpoints are included. The empty partition gives the count at zero, and every abscissa used by the hulls is positive.",
+        "correspondence": {
+          "conclusion": "The convex hull of the full integer graph in the real plane equals the convex hull of the graph restricted to the parity-selected abscissas.",
+          "correspondence": "The frozen bilingual manuscript and the Lean proposition preserve the definitions, closed endpoints, shared cutoff, parity branches, and universal equality.",
+          "definitions": "Section One defines the shifted Fibonacci weights, distinct-part partition count, and parity. The conjecture specifies the endpoints, two bases, reflected families, and selected set.",
+          "hypotheses": "The interval index is a natural number greater than seven. Within each reflected family the index is a positive integer bounded by the floor of half the interval index minus two.",
+          "reviewer": "site-review-VQUU-_pwqWqU3LsPerE32ctqWrsfTODkRIUV92UBVk0",
+          "scope": "The review concerns the printed Conjecture Nine dot One in the cited revision. The proof citation records the later refutation of that same proposition.",
+          "source_statement": "Conjecture Nine dot One in the thirteenth arXiv revision gives a convex hull equality for every Fibonacci interval of index greater than seven."
+        },
+        "dependencies": "The paper supplies the partition definitions, parity, and reflection. The Lean target uses Mathlib for shifted Fibonacci numbers, finite-set cardinality, real coordinates, and convex hulls.",
+        "domains": "Natural numbers index weights, partitions, and interval indices. Abscissas are integers, and the convex hulls lie in the real plane.",
+        "evidence": {
+          "audit_sha256": "5012bc847adc8b454e257b881f2b88958183ad01b3e08dfd629e7738ccbb4ab0",
+          "owner_pull_request": 1,
+          "proposal_sha256": "b906b27284b39d35a73ba68510b1922f368bc6bb768d1bb50b813117fa5a9102"
+        },
+        "nonvacuity": "Both parities occur and each admissible interval has two distinct endpoints. The allowed family index range contains one and two.",
+        "preparer": "site-publication-5454840eb6064cfb89149b69a537f21069f3ceee",
+        "reviewer": "site-review-VQUU-_pwqWqU3LsPerE32ctqWrsfTODkRIUV92UBVk0",
+        "source_sha256": "e064d105b48aa69cd5b354597b9a15b98a7f2c243ae7fdfd5e4b8e154805199b",
+        "target_digest": "5b0fba6839e3d887c23b61b15dbaa56b03780f96d11f10661c06befc15de339a"
+      },
       "source": {
         "authors": [
           "F. V. Weinstein"
@@ -34,7 +58,7 @@
         "revision": "5454840eb6064cfb89149b69a537f21069f3ceee",
         "sha256": "e064d105b48aa69cd5b354597b9a15b98a7f2c243ae7fdfd5e4b8e154805199b"
       },
-      "state": "preparing",
+      "state": "ready",
       "target_digest": "5b0fba6839e3d887c23b61b15dbaa56b03780f96d11f10661c06befc15de339a"
     }
   }

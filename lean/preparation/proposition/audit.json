@@ -1,0 +1,109 @@
+{
+  "clauses": [
+    {
+      "boundary_cases": "The repeated initial value of one occurs at indices zero and one. Only index one is eligible as a part.",
+      "clause": "fibonacci-weights",
+      "conclusion": "The shifted Fibonacci definition supplies the same weight at every index used for a partition, endpoint, or displayed abscissa.",
+      "definitions": "Successor indexing of the standard Fibonacci sequence gives the two initial values of one in the frozen manuscript.",
+      "dependencies": "This definition uses the ordinary Fibonacci recurrence in Mathlib and the index convention in Section One of the paper.",
+      "hypotheses": "Both initial values and the recurrence define the weights. The index at least one requirement applies when a weight is used as a part.",
+      "nonvacuity": "The starting values fix an actual sequence of positive natural weights and the eligible sequence starts with one and two.",
+      "quantifiers": "The recurrence applies to every nonnegative integer index, and the weight function is defined on all natural numbers.",
+      "scope_and_credit": "Weinstein specifies this indexing in Section One. The later formalization adopts the same shift in its weight definition.",
+      "verdict": "matches"
+    },
+    {
+      "boundary_cases": "At target zero the empty set is the unique partition because all eligible weights are positive. Index zero is excluded throughout.",
+      "clause": "distinct-part-count",
+      "conclusion": "The subtype cardinality counts unordered distinct-part partitions. The revised Chinese formula compares the cardinality of the index set to infinity to express finiteness.",
+      "definitions": "A Finset stores each distinct index once, and the subtype requires every index to be positive and the sum to equal the target.",
+      "dependencies": "The source identifies the count by specializing its partition polynomial at one. The Lean statement uses the equivalent cardinality of finite index sets.",
+      "hypotheses": "Each eligible index is at least one and each counted set has exactly the prescribed total. These conditions are built into the subtype.",
+      "nonvacuity": "The count is finite because every eligible part has weight at most the target and its index is bounded by its weight. A positive target of one has the singleton partition.",
+      "quantifiers": "For each nonnegative integer target, the count ranges over every finite set of eligible indices with the required total.",
+      "scope_and_credit": "The distinct-part count is Weinstein’s definition in Section One. The Chinese correction restores the finite-set condition used by this definition.",
+      "verdict": "matches"
+    },
+    {
+      "boundary_cases": "The first admissible interval has index eight and every interval in scope has positive left endpoint and positive width.",
+      "clause": "integer-interval",
+      "conclusion": "The integer interval supplies all abscissas of the full graph before the coordinates are mapped into the real plane.",
+      "definitions": "The two endpoints are one less than the consecutive shifted Fibonacci weights. The Lean integer interval includes both endpoints.",
+      "dependencies": "The closed interval uses the weights from Section One. The fixed Lean development records interval width and positivity for this same definition.",
+      "hypotheses": "The strict lower bound on the interval index comes from the conjecture. The full graph includes every integer between the endpoints.",
+      "nonvacuity": "Consecutive weights strictly increase at the admissible indices, so the full graph includes two distinct endpoint abscissas.",
+      "quantifiers": "The equality ranges over every natural interval index greater than seven, with integral abscissas throughout the closed interval.",
+      "scope_and_credit": "This is the full interval printed in Weinstein’s Conjecture Nine dot One, with the right endpoint included.",
+      "verdict": "matches"
+    },
+    {
+      "boundary_cases": "The first admissible even index and the first admissible odd index each give the two indices one and two.",
+      "clause": "printed-cutoff",
+      "conclusion": "Each family uses the printed inclusive range, preserving the upper cutoff in the original conjecture.",
+      "definitions": "Natural division by two implements the floor and subtraction by two gives the upper endpoint of the finite range.",
+      "dependencies": "The finite inclusive range models the printed integer bounds because the lower bound already forces the index to be natural.",
+      "hypotheses": "The interval index is greater than seven, so the floor is at least four and natural subtraction agrees with integer subtraction.",
+      "nonvacuity": "The upper endpoint is at least two throughout the conjecture’s domain, so the finite range always contains one.",
+      "quantifiers": "For every admissible interval index, both families use all positive integral indices from one through the stated cutoff, inclusively.",
+      "scope_and_credit": "The shared cutoff is printed in Weinstein’s original claim. The cited refutation uses that cutoff at interval index nine.",
+      "verdict": "matches"
+    },
+    {
+      "boundary_cases": "The two endpoints are exchanged. The midpoint is fixed whenever it is an integer abscissa.",
+      "clause": "reflection",
+      "conclusion": "The reflection sends each selected base to its counterpart across the midpoint of the same closed interval.",
+      "definitions": "The reflected abscissa is the shifted Fibonacci weight two indices ahead, minus two, minus the original abscissa.",
+      "dependencies": "Lemma Two dot Twenty-One supplies the reflection used by Section Nine. The fixed Lean development records preservation of interval membership.",
+      "hypotheses": "On the closed interval, the Fibonacci recurrence identifies the reflection constant with the sum of the two endpoints.",
+      "nonvacuity": "Each admissible interval contains its endpoints and yields a reflection on a nonempty set of integer abscissas.",
+      "quantifiers": "At each admissible interval index, the reflection is defined on integer abscissas and applied to both families of selected bases.",
+      "scope_and_credit": "Weinstein specifies this reflection in the original conjecture and uses it in constructing both families.",
+      "verdict": "matches"
+    },
+    {
+      "boundary_cases": "The sign correction is positive two at odd family indices and negative two at even family indices. Coincident abscissas are valid set elements.",
+      "clause": "reflected-families",
+      "conclusion": "The Lean union of images gives exactly the bases and their reflections for each family, with duplicate abscissas counted as a single set element.",
+      "definitions": "The first base adds the square of the indexed weight. The second adds the product of consecutive weights and a correction equal to twice the power of negative one whose exponent is one more than the family index.",
+      "dependencies": "The base formulas and reflection are those in Section Nine. The fixed Lean development bounds both bases and their reflections within the integer interval.",
+      "hypotheses": "Both bases are computed over integers from the same left endpoint and use the same inclusive cutoff.",
+      "nonvacuity": "The allowed range contains one and two in every admissible interval, so the second family receives base abscissas for both signs of its correction.",
+      "quantifiers": "For either of the two family labels and every allowed index, the displayed family includes the base and its reflected abscissa.",
+      "scope_and_credit": "Both families occur in Weinstein’s printed conjecture. Their use in the final selected set is governed by the interval parity.",
+      "verdict": "matches"
+    },
+    {
+      "boundary_cases": "Index eight takes the even branch and index nine takes the odd branch. Both keep their closed interval endpoints.",
+      "clause": "parity-selection",
+      "conclusion": "The two branches give exactly the selected abscissas in Conjecture Nine dot One for even and odd indices respectively.",
+      "definitions": "The remainder modulo two is Weinstein’s parity indicator. The displayed set always includes both endpoints and the first family.",
+      "dependencies": "The source defines the parity indicator in Section One and selects the families by its two values in Section Nine.",
+      "hypotheses": "When the remainder is zero the second family is included as well. When the remainder is one the endpoints and first family suffice to define the selected set.",
+      "nonvacuity": "Both branches occur in the range of the conjecture. Each displayed set already contains the two distinct endpoints.",
+      "quantifiers": "Every admissible natural interval index falls into exactly one parity branch, which determines the set of selected abscissas.",
+      "scope_and_credit": "The two parity branches are parts of Weinstein’s single universal claim. The fixed Trureturing refutation uses the odd branch at index nine.",
+      "verdict": "matches"
+    },
+    {
+      "boundary_cases": "The first admissible index is eight. Both graphs contain the endpoints, and the counterexample at nine uses an interior full-graph point above the selected hull.",
+      "clause": "universal-hull-equality",
+      "conclusion": "The target asks for equality of the two convex hulls as sets. Trureturing’s cited theorem negates that universal equality by a separating half-plane at index nine.",
+      "definitions": "The two hulls are convex hulls in the real plane of the full partition count graph and the graph at the selected integer abscissas.",
+      "dependencies": "The fixed Lean membership and positivity lemmas justify the natural argument to the counting function. The real convex hull is Mathlib’s convex hull.",
+      "hypotheses": "The only restriction on the universal interval index is the strict lower bound. All abscissas in the two graphs are positive, so conversion to a natural number preserves the count argument.",
+      "nonvacuity": "Both hulls have endpoint generators throughout the admissible range. The fixed refutation exhibits an admissible interval on which the equality has substantive content.",
+      "quantifiers": "The proposition asserts an equality at every natural interval index strictly greater than seven.",
+      "scope_and_credit": "The universally quantified assertion is F. V. Weinstein’s Conjecture Nine dot One in the cited arXiv revision. The cited Trureturing declaration supplies the subsequent disproof.",
+      "verdict": "matches"
+    }
+  ],
+  "disposition": "supported",
+  "omitted_source_clauses": [],
+  "proposal_digest": "b906b27284b39d35a73ba68510b1922f368bc6bb768d1bb50b813117fa5a9102",
+  "repository": "lean4human/L4H-20261212-013536-691F-WeinsteinFibonacciPartitionConvexHull",
+  "reviewer_operation": "site-review-VQUU-_pwqWqU3LsPerE32ctqWrsfTODkRIUV92UBVk0",
+  "schema": "mathesis.paper-target-audit.v1",
+  "source_completeness_argument": "The complete statement in the thirteenth arXiv revision was compared with the corrected frozen manuscript and Lean target. The clause review covers the shifted weights and all distinct unordered partitions, the closed integer interval and its reflection, the common printed cutoff, both formula families, and both parity branches with endpoints. The last clause checks the equality of real convex hulls for every admissible index. The original conjecture is registered to Weinstein, and the fixed Trureturing declaration is credited for its later disproof.",
+  "source_digest": "e064d105b48aa69cd5b354597b9a15b98a7f2c243ae7fdfd5e4b8e154805199b",
+  "target_id": "proposition"
+}
