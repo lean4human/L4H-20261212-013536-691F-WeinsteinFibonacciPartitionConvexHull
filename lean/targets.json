@@ -31,8 +31,8 @@
         "locator": "Section Nine, Conjecture Nine dot One, with partition definitions and parity in Section One and the reflection in Lemma Two dot Twenty-One.",
         "path": "README.md",
         "prior_credit": "F. V. Weinstein posed the conjecture in the cited revision. The cited Trureturing formalization gives a counterexample on the interval of index nine. Historical priority of the refutation is unverified.",
-        "revision": "96cd7e57359e5b5642823e1af15985f6152a16d9",
-        "sha256": "d4b38aed76dc0ba586b20a1db63e4a6ee9e5dd934724c4a76f8a2c023382396a"
+        "revision": "5454840eb6064cfb89149b69a537f21069f3ceee",
+        "sha256": "e064d105b48aa69cd5b354597b9a15b98a7f2c243ae7fdfd5e4b8e154805199b"
       },
       "state": "preparing",
       "target_digest": "5b0fba6839e3d887c23b61b15dbaa56b03780f96d11f10661c06befc15de339a"
